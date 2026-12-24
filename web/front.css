@@ -1,0 +1,86 @@
+/* 把一条请求、关键字段和实际渲染结果并排显示。 */
+#frontLab,.toSource{background:#fff;border:1px solid var(--stroke);border-radius:15px;padding:18px 21px;overflow-wrap:anywhere}
+#frontLab{margin-bottom:20px}
+.frontHead,.who,.wireTitle,.wireTitle>span,#cardPreview>div,#responseFields>div,.toSource>div{display:flex;align-items:center}
+.frontHead,#cardPreview>div,#responseFields>div{justify-content:space-between}
+.frontHead{gap:10px;flex-wrap:wrap}
+.frontHead h2{font-size:19px}
+.who{padding:3px;background:#edf3f8;border-radius:10px;gap:2px}
+.who button{color:#4f6276;font-size:13px;padding:6px 14px;font-weight:550;border-radius:7px}
+.who button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #344f6d26;color:#085f55;font-weight:700}
+.frontFlow{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:26px;margin:16px 0 10px}
+.wireStep{position:relative;min-width:0;border:1px solid #e2eaf0;border-radius:11px;background:#f7f9fc;padding:13px 16px}
+.wireStep+.wireStep:before{content:'';position:absolute;top:50%;left:-20px;width:8px;height:8px;border:solid #8d9fb1;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.wireTitle{font-weight:650;font-size:14px;gap:8px;margin-bottom:10px}
+.wireTitle>span{justify-content:center;width:21px;height:21px;border-radius:50%;font:700 13px var(--mono);background:#dce8f9;color:#2859a1}
+.wireTitle small,.wireTitle a{margin-left:auto;font-weight:500;color:#126b62;font-size:12px}
+.wireStep code,.wireStep strong,.aiDiff code,.contract pre{font:13px/1.7 var(--mono)}
+.wireStep>code{display:block}
+.wireStep>code b{color:#16705f}
+#viewerHeader{color:#536778}
+#sendDetail{font-size:13px;color:var(--brand);font-weight:600;margin-top:8px}
+#sendDetail:hover,.labHelp a:hover,.wireTitle a:hover,.toSource a:hover{text-decoration:underline}
+#responseFields>div{gap:8px;min-height:22px}
+#responseFields{font-size:13px;color:#496179}
+#responseFields strong{color:#1c4f81;font-weight:600}
+#responseFields>div:last-child strong{color:#087669}
+.wireStep:last-child{background:#eff8f5;border-color:#d6ebe4}
+.wireStep:last-child .wireTitle>span{background:#d2ede4;color:#0d6758}
+#cardPreview{font-size:14px}
+#cardPreview small{color:#5a756d;font:13px var(--mono)}
+#cardPreview strong{font-family:inherit;line-height:1.7;font-weight:650;font-size:16px}
+#cardPreview>div+div{margin-top:8px}
+#cardPreview b{font:700 19px var(--mono);color:#0c665a}
+#cardPreview span{font-size:13px;background:#0d6b60;color:#fff;border-radius:8px;padding:6px 14px}
+#frontLab[aria-busy=false] :is(#cardPreview,#responseFields){animation:frontIn .3s ease-out}
+@keyframes frontIn{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}
+.labHelp,.toSource{font-size:14px;line-height:1.75;color:#475f74}
+.labHelp>p{font-size:13px;margin-bottom:12px}
+.frontBasics{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:12px 0 0}
+.frontBasics dt{font-weight:600;color:var(--ink)}
+.frontBasics dd{margin:0}
+.labHelp details,.toSource details{border-top:1px solid #e8eef3;padding-top:10px;margin-top:10px}
+.labHelp summary,.toSource summary,.toSource a,.labHelp a{color:var(--brand);cursor:pointer;font-weight:600}
+.labHelp details p,.toSource details p{margin-top:9px}
+.toSource{margin-top:var(--gap)}
+.toSource>div{flex-wrap:wrap;gap:8px 20px}
+.toSource>div a:not(:first-child){font-size:13px;font-weight:500;color:#4e6580}
+.toSource ul{padding-left:20px;margin-bottom:0}
+.contract,.aiDiff{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px}
+.contract h3{font-size:15px;color:var(--ink)}
+.contract h3:not(:first-child),.contract a{margin-top:10px}
+.contract pre{margin:0;color:#d3efed;background:#182939;border-radius:11px;padding:14px 18px;max-height:285px;overflow:auto;white-space:pre-wrap}
+.aiDiff>div{background:#fff4e9;color:#874312;padding:12px 15px;border-radius:10px}
+.aiDiff>div+div{background:#e8f5ef;color:#14634e}
+.aiDiff small{display:block;font-weight:600;margin-bottom:4px}
+#auditVerdict{font-weight:600;color:var(--ink)}
+@media(min-width:761px) and (max-width:880px){
+ .moduleTabs a{font-size:12px;gap:4px;padding-inline:2px}
+ .moduleTabs .navGlyph{display:none}
+}
+@media(max-width:1250px){
+ .wireStep{padding:12px}
+ .wireStep code,.wireStep strong{font-size:12px}
+}
+@media(max-width:930px){
+ .frontFlow{gap:18px}
+ .wireStep+.wireStep:before{left:-15px;width:6px;height:6px}
+ .wireTitle{gap:5px;font-size:13px}
+}
+@media(max-width:760px){
+ .frontBasics{grid-template-columns:1fr;gap:4px}
+ .frontBasics dd{margin-bottom:7px}
+ #frontLab,.toSource{padding:14px}
+ .frontHead h2{font-size:17px}
+ .frontFlow,.contract,.aiDiff{grid-template-columns:minmax(0,1fr)}
+ .frontFlow{margin-top:12px}
+ .wireStep+.wireStep:before{top:-15px;left:50%;transform:rotate(135deg)}
+ .wireStep{padding:11px 13px}
+ .wireTitle{margin-bottom:6px}
+ .wireStep code,.wireStep strong{font-size:13px}
+ .labHelp,.toSource{font-size:13px}
+ #responseFields>div{min-height:23px}
+ .who{width:100%}
+ .who button{flex:1}
+ .aiDiff{gap:8px}
+}

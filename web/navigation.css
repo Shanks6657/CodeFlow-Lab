@@ -1,0 +1,154 @@
+/* 侧栏只在桌面占用页面宽度。 */
+:root{--side:clamp(252px,18.4vw,278px)}
+body.compact{--side:70px}
+#sidebar{position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:7;width:var(--side);border-right:1px solid #dfe6ec;background:white;padding:0 15px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#sidebar>*{flex-shrink:0}
+.brand,.brand a,.searchBox,.sideLinks a,.groupBtn,.navTitle,.help,.railSearch{display:flex;align-items:center}
+.brand{height:80px;gap:8px;justify-content:space-between;padding:0 4px}
+.brand a{font-size:17px;font-weight:700;line-height:1.3;gap:11px;letter-spacing:.7px}
+.brand i{height:38px;width:38px;display:grid;place-items:center;background:#075e55;color:#edfff9;border-radius:12px;box-shadow:inset 0 -3px 0 #034c45}
+.brand small{display:block;letter-spacing:1.8px;font:700 10px/1.4 var(--mono);color:#647485;margin-top:2px}
+#closeNav,#menu,.railSearch{width:32px;height:32px;border-radius:8px;color:#526879}
+#closeNav:hover,#menu:hover,.railSearch:hover{background:#eaf4f2}
+#menu,.railSearch{display:none}
+.searchBox{height:39px;position:relative;color:#7a8f9f;margin-bottom:18px}
+.searchBox .navGlyph{position:absolute;left:11px;pointer-events:none}
+#courseFilter{font:13px "Segoe UI","Microsoft YaHei",sans-serif;width:100%;height:100%;border:1px solid #e0e7ee;border-radius:9px;padding:0 10px 0 36px;background:#f7f9fb;color:#253a4b}
+#courseFilter::placeholder{color:#708192}
+#courseFilter:focus{outline:2px solid #64b3a7;outline-offset:0;background:white}
+.searchBox kbd{position:absolute;right:10px;font:12px/18px var(--mono);width:19px;text-align:center;background:white;border:1px solid #dfe5eb;border-radius:4px;pointer-events:none}
+#courseFilter:not(:placeholder-shown)+kbd,#courseFilter:focus+kbd{display:none}
+.sideLinks{display:grid;gap:3px}
+.sideLinks a,.help{justify-content:flex-start;gap:11px;padding:10px 13px;color:#3b5366;font-size:14px;border-radius:9px}
+.sideLinks a[aria-current=page]{color:#0f695d;background:#dff2ec;font-weight:650}
+.sideLinks small,.groupBtn small{font:12px var(--mono);margin-left:auto;color:#718599}
+.sideLinks a:hover,.groupBtn:hover:enabled,.help:hover,.chapterLinks a:hover{color:var(--brand);background:#f0f7f5}
+.navTitle{border-top:1px solid #e9edf2;justify-content:space-between;color:#6a7c8e;font-size:12px;font-weight:600;margin:17px 3px 8px;padding:18px 8px 1px}
+.navTitle small{font-size:12px;font-weight:400}
+#chapterNav{flex:1 1 0;min-height:100px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d8e2e9 transparent;overscroll-behavior:contain;padding:0 1px 12px;scroll-padding-top:46px}
+#chapterNav section+section{margin-top:4px}
+#navEmpty{padding:12px 9px;font-size:13px;color:#627487}
+[data-module=web]{--accent:#2873b9;--pale:#eaf3fc}
+[data-module=db]{--accent:#8052ac;--pale:#f3edfb}
+[data-module=redis]{--accent:#b55533;--pale:#ffefe8}
+[data-module=concurrency]{--accent:#007663;--pale:#e1f5ee}
+[data-module=mq]{--accent:#986014;--pale:#fff3db}
+[data-module=front]{--accent:#2859a1;--pale:#e7f0ff}
+.groupBtn{width:100%;min-height:45px;gap:7px;justify-content:flex-start;padding:7px 6px;border-radius:9px;font-size:14px;color:#243e52;font-weight:550}
+.groupBtn[aria-expanded=true]{position:sticky;top:0;z-index:1;background-color:white;box-shadow:0 -5px white,0 2px white}
+.groupBtn i{display:grid;place-items:center;background:var(--pale);color:var(--accent);border-radius:8px;width:28px;height:28px;flex-shrink:0}
+.groupBtn>span{text-align:left}
+.groupBtn>.navGlyph{color:#708495;transform:rotate(-90deg);transition:transform .16s}
+.groupBtn[aria-expanded=true]>.navGlyph{transform:rotate(0)}
+.current .groupBtn,.groupBtn[aria-expanded=true]{font-weight:700;color:#142e41}
+.current .groupBtn i{background:var(--accent);color:white}
+.searching .groupBtn{opacity:1;cursor:default}
+.searching .groupBtn>.navGlyph{visibility:hidden}
+.chapterLinks{border-left:1px solid #dbe6ec;margin:1px 0 9px 20px;padding-left:9px;display:grid;gap:1px}
+.chapterLinks a{display:flex;justify-content:flex-start;gap:9px;padding:7px 9px;min-height:34px;font-size:13px;line-height:1.45;color:#3c5164;border-radius:7px}
+.chapterLinks em{font:12px var(--mono);color:#8094a7}
+.chapterLinks a[aria-current=page]{background:var(--mint);color:#0b6358;font-weight:650}
+.chapterLinks a[aria-current=page] em{color:#0b6358}
+.chapterLinks span{overflow-wrap:anywhere}
+.navMark{display:flex;margin-left:auto}
+.navMark svg{color:#09836f;fill:currentColor}
+.help{padding:13px;margin-top:6px;border-top:1px solid #e6ebef;border-radius:0;min-height:56px;font-size:13px}
+.compact #sidebar{padding:0 10px;align-items:center}
+.compact .brand{height:68px;justify-content:center}
+.compact :is(.brand a,.searchBox,.sideLinks a span,.sideLinks a small,.groupBtn>span,.groupBtn>small,.groupBtn>.navGlyph,.help span,.navTitle>*){display:none}
+.compact .railSearch,.compact .sideLinks a,.compact .groupBtn,.compact .help{display:flex;justify-content:center;width:44px;height:44px;padding:0;color:#375166}
+.compact .railSearch{margin-bottom:4px}
+.compact .sideLinks{gap:4px}
+.compact .navTitle{margin:13px 0 8px;width:40px;padding:0}
+.compact #chapterNav{flex:1;padding:0 1px}
+.compact .groupBtn i{width:32px;height:32px}
+.compact .help{border:0;border-radius:8px}
+
+/* 从首页选择模块时只展示一组课程。 */
+#bar:has(.moduleTabs){height:70px;margin-bottom:12px;position:relative;gap:16px}
+#bar:has(.moduleTabs):after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:#dfe6eb}
+.moduleTabs{display:flex;align-items:stretch;gap:clamp(6px,1.3vw,28px);height:100%;font-size:14px}
+.moduleTabs a{position:relative;gap:7px;padding:0 5px;color:#52677a;white-space:nowrap}
+.moduleTabs a:hover{color:#0f625b}
+.moduleTabs a[aria-current=page]{color:#075f55;font-weight:700}
+.moduleTabs a[aria-current=page]:after{content:'';background:#077968;position:absolute;height:3px;inset:auto 2px 0;z-index:1;border-radius:3px 3px 0 0}
+.moduleTabs a[aria-current=page] .navGlyph{stroke-width:2.2}
+.modName a{font-weight:500}
+.groupIntro h1{display:flex;align-items:center;gap:14px}
+.groupIntro small{font:600 13px/1.5 var(--mono);color:#21685e;background:#e3f1ed;border-radius:8px;padding:3px 9px;letter-spacing:0}
+.courseGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:34px}
+.courseGrid a{display:flex;align-items:flex-start;gap:14px;text-align:left;min-width:0;background:#fff;border-radius:14px;border:1px solid #dfe6ec;padding:19px 16px;min-height:117px;transition:background .15s,border-color .15s}
+.courseGrid a:hover{border-color:#73b7af;box-shadow:0 4px 13px #103d4609;background:#fcfffe}
+.courseGrid a>svg{margin-left:auto;color:#77919f;margin-top:2px}
+.courseGrid a:hover>svg{color:#095b56}
+.courseNo{width:40px;background:var(--pale);color:var(--accent);border-radius:10px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0;font:600 12px var(--mono)}
+.tileCopy strong{font-size:16px;line-height:1.5;display:block}
+.tileCopy span{font-size:14px;color:#586f82;display:block;margin-top:6px;line-height:1.65}
+.emptySaved{font-size:14px;background:#106d60;color:white;border-radius:9px;padding:8px 15px}
+.emptySaved:hover{background:#09564e;color:white}
+@media(min-width:1150px) and (max-width:1440px){
+ .groupBtn{padding-inline:5px;gap:5px;font-size:13px}
+}
+@media(min-width:1150px) and (max-width:1359px){
+ body:not(.compact) .workspace{grid-template-columns:minmax(0,1.55fr) minmax(0,1.14fr) minmax(0,1fr);gap:11px}
+ body:not(.compact) .explain,body:not(.compact) .snapshots>section{padding:11px}
+ body:not(.compact) .row{font-size:12.5px}
+ .moduleTabs{gap:10px}
+ .moduleTabs a{gap:5px;padding-inline:3px;font-size:13px}
+ .courseGrid a{gap:10px;padding:16px 13px}
+}
+@media(max-height:940px){
+ .groupBtn{min-height:40px;padding-block:5px}
+ #chapterNav section+section{margin-top:1px}
+ .chapterLinks a{min-height:30px;padding-block:5px}
+}
+@media(max-height:850px){
+ .brand{height:65px}
+ .searchBox{margin-bottom:10px;height:36px}
+ .sideLinks a{padding-block:7px}
+ .navTitle{margin:11px 2px 6px;padding-top:11px}
+ .help{min-height:45px}
+ #bar:has(.moduleTabs){height:54px}
+}
+@media(max-width:1149px){
+ :root{--side:0px}
+ #sidebar{display:none;width:min(315px,88vw);box-shadow:0 0 30px #112d4a23}
+ .menu #sidebar{display:flex}
+ #menu{display:inline-flex;flex-shrink:0}
+ #shade{position:fixed;inset:0;z-index:6}
+ body.menu{overflow:hidden}
+ .moduleTabs{gap:9px}
+ .moduleTabs a{padding-inline:4px;font-size:13px}
+ .chapterLinks a{min-height:37px;font-size:14px}
+ .groupBtn{min-height:44px}
+}
+@media(max-width:980px){
+ .courseGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #bar:has(.moduleTabs) .count{display:none}
+ #bar:has(.moduleTabs) .info{margin-left:auto}
+ .moduleTabs{gap:5px}
+ .moduleTabs a{gap:4px}
+}
+@media(max-width:760px){
+ #bar:has(.moduleTabs){height:auto;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:10px;margin-bottom:12px}
+ .moduleTabs a:first-child{position:absolute;left:50px;top:8px;min-height:32px;padding:3px 9px}
+ #bar:has(.moduleTabs) .count{display:block;font-size:12px}
+ #bar:has(.moduleTabs) .info{margin-left:3px}
+ .moduleTabs{order:3;flex:1 0 100%;height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .moduleTabs a{font-size:13px;min-height:37px;padding:4px;background:#fff;border:1px solid var(--stroke);border-radius:8px;gap:5px}
+ .moduleTabs a[aria-current=page]{background:var(--mint);border-color:#b9ded6}
+ .moduleTabs a[aria-current=page]:after{display:none}
+ .moduleTabs svg{width:15px}
+ .courseGrid{gap:10px}
+ .courseGrid a{min-height:0;padding:14px;gap:12px}
+ .groupIntro small{font-size:12px}
+ .tileCopy strong{font-size:15px}
+ .tileCopy span{font-size:13px;margin-top:3px}
+ .courseNo{padding:6px 0;width:34px}
+ .crumb{min-width:0}
+ .crumb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #bar .count{white-space:nowrap}
+ #bar button{flex-shrink:0}
+}
+@media(max-width:560px){.courseGrid{grid-template-columns:1fr}}
+@media(max-width:383px){.moduleTabs a{font-size:12px;gap:2px;padding-inline:1px}.moduleTabs svg{display:none}#bar:has(.moduleTabs) .count{font-size:11px}}
